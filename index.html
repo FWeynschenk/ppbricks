@@ -65,13 +65,27 @@
                                         <div :style="{display: vals.Type=='illegal' ? 'block' : 'none'}" v-scope="selectInput({
                                         name: 'Shape',
                                         label: 'Shape',
-                                        description: 'Illegal brick shape. Frame: brick with a square hole. Cross: plus shape inside Width x Depth. Y: three arms at 120 degrees (Width = arm width, Depth = arm length). Polygon: Width = studs per side.',
+                                        description: 'Illegal brick shape. Frame: brick with a square hole. Cross/L/T/S/U: shapes inside Width x Depth. Stairs: every row one plate higher. Arch: tunnel through the bottom. Slope: 45 degree slope with studs on it. Y: three arms at 120 degrees (Width = arm width, Depth = arm length). Polygon: Width = studs per side. Round/Donut/Star/Heart/Ball: Width = diameter. Banana: Width x Depth bent along an arc.',
                                         options: [
                                                     {label:'Rectangle', value:'rect'},
                                                     {label:'Frame', value:'frame'},
                                                     {label:'Cross', value:'cross'},
+                                                    {label:'L', value:'L'},
+                                                    {label:'T', value:'T'},
+                                                    {label:'S / Z', value:'S'},
+                                                    {label:'U', value:'U'},
+                                                    {label:'Checkerboard', value:'checkerboard'},
+                                                    {label:'Stairs', value:'stairs'},
+                                                    {label:'Arch', value:'arch'},
+                                                    {label:'Studded Slope', value:'slope'},
                                                     {label:'Y', value:'y'},
-                                                    {label:'Polygon', value:'polygon'}
+                                                    {label:'Polygon', value:'polygon'},
+                                                    {label:'Round', value:'round'},
+                                                    {label:'Donut', value:'donut'},
+                                                    {label:'Star', value:'star'},
+                                                    {label:'Heart', value:'heart'},
+                                                    {label:'Banana', value:'banana'},
+                                                    {label:'Stud Ball', value:'ball'}
                                                 ],
                                         value: 'rect'})">
                                         </div>
@@ -89,7 +103,7 @@
                                                 ],
                                         value: 'studs'})">
                                         </div>
-                                        <div :style="{display: vals.Type=='illegal' ? 'block' : 'none'}" v-scope="selectInput({
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="selectInput({
                                         name: 'BottomType',
                                         label: 'Bottom Type',
                                         description: 'Regular is the normal hollow underside with tubes. Studs makes a double sided brick, pyramid makes it impossible to stand.',
@@ -104,7 +118,7 @@
                                         <div :style="{display: vals.Type=='illegal' ? 'block' : 'none'}" v-scope="selectInput({
                                         name: 'SideType',
                                         label: 'Side Type',
-                                        description: 'Put studs or stud sockets on every side face. Rows are 8mm apart, so use a height of 16 for a 2x2 cube.',
+                                        description: 'Put studs or stud sockets on every side face. Rows are 8mm apart, so use a height of 16 for a 2x2 cube. For the Stud Ball this picks studs or sockets.',
                                         options: [
                                                     {label:'None', value:'none'},
                                                     {label:'Studs', value:'studs'},
@@ -112,7 +126,7 @@
                                                 ],
                                         value: 'none'})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='illegal' && ['rect','frame','cross'].includes(vals.Shape)) ? 'block' : 'none'}" v-scope="selectInput({
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="selectInput({
                                         name: 'StudOffset',
                                         label: 'Stud Offset',
                                         description: 'Shift the top studs half a stud off the grid.',
@@ -125,28 +139,28 @@
                                                 ],
                                         value: 'none'})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape=='frame') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        <div :style="{display: (vals.Type=='illegal' && (vals.Shape=='frame' || vals.Shape=='donut')) ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'FrameHole',
                                         label: 'Hole Size',
-                                        description: 'Size of the square hole in studs, there is always at least 1 stud of rim.',
+                                        description: 'Size of the hole in studs (frame: square, donut: diameter). There is always at least 1 stud of rim.',
                                         min: 1,
                                         max: 14,
                                         value: 2,
                                         step: 1})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape=='cross') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        <div :style="{display: (vals.Type=='illegal' && ['cross','L','T','S','U'].includes(vals.Shape)) ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'CrossWidth',
                                         label: 'Arm Width',
-                                        description: 'Thickness of the cross arms in studs.',
+                                        description: 'Thickness of the arms in studs.',
                                         min: 1,
                                         max: 16,
                                         value: 2,
                                         step: 1})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape=='polygon') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        <div :style="{display: (vals.Type=='illegal' && (vals.Shape=='polygon' || vals.Shape=='star')) ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'PolySides',
-                                        label: 'Sides',
-                                        description: 'Number of sides of the polygon.',
+                                        label: 'Sides / Points',
+                                        description: 'Number of sides of the polygon, or points of the star.',
                                         min: 3,
                                         max: 12,
                                         value: 6,
@@ -156,13 +170,13 @@
                                             v-scope="sliderInput({
                                         name: 'Width',
                                         label: 'Width',
-                                        description: 'Select the width of the brick measured in studs. Illegal bricks are limited to 16 (8 for polygons).',
+                                        description: 'Select the width of the brick measured in studs. Illegal bricks are limited to 16 (8 for polygons, 6 for the stud ball).',
                                         min: 1,
                                         max: 50,
                                         value: 2,
                                         step: 1})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='plate'||vals.Type=='regular'||(vals.Type=='illegal'&&vals.Shape!='polygon')) ? 'block' : 'none'}"
+                                        <div :style="{display: (vals.Type=='plate'||vals.Type=='regular'||(vals.Type=='illegal'&&!['polygon','round','donut','star','heart','ball'].includes(vals.Shape))) ? 'block' : 'none'}"
                                             v-scope="sliderInput({
                                         name: 'Depth',
                                         label: 'Depth',
@@ -172,7 +186,7 @@
                                         value: 4,
                                         step: 1})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='regular'||vals.Type=='illegal') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        <div :style="{display: (vals.Type=='regular'||(vals.Type=='illegal' && vals.Shape!='ball')) ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'Height',
                                         label: 'Height',
                                         description: 'Select the height of the brick in mm. 9.6 is full height, 3.2 is standard thin.',
@@ -180,6 +194,93 @@
                                         max: 57.6,
                                         value: 9.6,
                                         step: 3.2})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape=='banana') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'BendAngle',
+                                        label: 'Bend',
+                                        description: 'How far the banana bends, in degrees.',
+                                        min: 15,
+                                        max: 270,
+                                        value: 90,
+                                        step: 15})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && !['stairs','arch','slope','ball'].includes(vals.Shape)) ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'Twist',
+                                        label: 'Twist',
+                                        description: 'Twist the brick, top vs bottom, in degrees. Not for stairs, arch, slope or the stud ball.',
+                                        min: 0,
+                                        max: 180,
+                                        value: 0,
+                                        step: 15})">
+                                        </div>
+                                        <h6 :style="{display: vals.Type=='illegal' ? 'block' : 'none'}" class="mt-2 mb-0">Stud Tweaks</h6>
+                                        <div :style="{display: (vals.Type=='illegal') ? 'block' : 'none'}" v-scope="selectInput({
+                                        name: 'StudStyle',
+                                        label: 'Stud Style',
+                                        description: 'Shape of the studs.',
+                                        options: [
+                                                    {label:'Round', value:'round'},
+                                                    {label:'Square', value:'square'},
+                                                    {label:'Star', value:'star'},
+                                                    {label:'Heart', value:'heart'}
+                                                ],
+                                        value: 'round'})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="selectInput({
+                                        name: 'StudSize',
+                                        label: 'Stud Size',
+                                        description: 'Giant: one fat stud per 2x2. Tiny: four small studs per stud.',
+                                        options: [
+                                                    {label:'Normal', value:'normal'},
+                                                    {label:'Giant', value:'giant'},
+                                                    {label:'Tiny', value:'tiny'}
+                                                ],
+                                        value: 'normal'})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'StudStack',
+                                        label: 'Stud Stack',
+                                        description: 'Studs stacked on top of studs.',
+                                        min: 1,
+                                        max: 5,
+                                        value: 1,
+                                        step: 1})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'StudPitch',
+                                        label: 'Stud Pitch',
+                                        description: 'Distance between studs in mm. 8 is correct, anything else fits nothing.',
+                                        min: 6,
+                                        max: 10,
+                                        value: 8,
+                                        step: 0.5})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'StudMissing',
+                                        label: 'Missing Studs %',
+                                        description: 'Percentage of studs randomly left out.',
+                                        min: 0,
+                                        max: 90,
+                                        value: 0,
+                                        step: 10})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'StudJitter',
+                                        label: 'Stud Jitter',
+                                        description: 'Random stud displacement in mm.',
+                                        min: 0,
+                                        max: 2,
+                                        value: 0,
+                                        step: 0.25})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball' && (vals.StudMissing>0 || vals.StudJitter>0)) ? 'block' : 'none'}" v-scope="sliderInput({
+                                        name: 'StudSeed',
+                                        label: 'Random Seed',
+                                        description: 'Change this for a different random pattern.',
+                                        min: 1,
+                                        max: 999,
+                                        value: 1,
+                                        step: 1})">
                                         </div>
                                         <div :style="{display: vals.Type=='technic' ? 'block' : 'none'}" v-scope="selectInput({
                                         name: 'TechHoleAlign',

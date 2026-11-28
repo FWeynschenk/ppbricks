@@ -37,7 +37,7 @@ bi-info-circle {
 
 .showcase-item {
     flex: 0 0 auto;
-    width: 162px;
+    width: 138px;
     border: 1px solid #ddd;
     border-radius: .375rem;
     background: #f8f8f8;
@@ -47,8 +47,8 @@ bi-info-circle {
 
 .showcase-item img {
     display: block;
-    width: 160px;
-    height: 120px;
+    width: 136px;
+    height: 102px;
 }
 
 .showcase-item:hover,
@@ -59,4 +59,25 @@ bi-info-circle {
 .showcase-item.active {
     border-color: #12af61;
     box-shadow: 0 0 0 2px #12af61;
+}
+
+/* viewer gets a fixed height on phones/tablets where the columns stack */
+#stlContainer {
+    height: 60vh;
+}
+
+/* on large screens the generator fills the screen minus header and showcase strip,
+   so the strip is visible without scrolling on a 1080p screen; the settings scroll inside their card */
+@media (min-width: 992px) {
+    .generator-row {
+        height: clamp(420px, calc(100vh - 300px), 820px);
+    }
+
+    #stlContainer {
+        height: 100%;
+    }
+
+    .settings-card {
+        overflow-y: auto;
+    }
 }

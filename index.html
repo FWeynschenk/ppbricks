@@ -22,26 +22,26 @@
 
 <body v-scope @mounted="mounted" class="d-flex flex-column h-100">
     <main class="flex-shrink-1">
-        <div class="container mt-3">
-            <div class="row">
-                <h1 class="display-1 text-center pb-1">Perfect Printable Bricks</h1>
-            </div>
-            <div class="row">
-                <div class="card p-3 my-1">
-                    <p class="m-0">
-                        Use the <a
-                            href="https://www.prusaprinters.org/prints/98071-perfect-printable-bricks-calibration"
-                            target="_blank" class="link-primary" rel="noopener noreferrer">Calibration Model</a> to help
-                        calibrate the modifiers. Prints good at 0.2mm layer height or lower. Using a <em>raft</em> is
-                        recommended unless your printer is literally perfect. No support is needed. Premade models using
-                        the defaults and complex things like hinges and a turntable can be found 
-                        <a href="https://www.printables.com/@FLWE/collections/106161"
-                        target="_blank" class="link-primary" rel="noopener noreferrer">here</a>.</p>
+        <div class="container mt-2">
+            <header class="row align-items-end gx-4 pb-2 mb-2 border-bottom">
+                <div class="col-12 col-lg-auto">
+                    <h1 class="display-6 mb-0">Perfect Printable Bricks</h1>
                 </div>
-            </div>
-            <div class="row d-flex justify-content-between">
-                <div class="col-12 col-lg-5 p-0">
-                    <div class="card h-100">
+                <div class="col">
+                    <p class="small text-muted mb-1">
+                        LEGO-compatible bricks tuned to your printer, and illegal ones LEGO would never make.
+                        Calibrate the modifiers with the <a
+                            href="https://www.prusaprinters.org/prints/98071-perfect-printable-bricks-calibration"
+                            target="_blank" class="link-primary" rel="noopener noreferrer">Calibration Model</a>.
+                        Print at 0.2mm layers or lower with a <em>raft</em>, no supports needed. Premade models,
+                        hinges and a turntable are in <a href="https://www.printables.com/@FLWE/collections/106161"
+                            target="_blank" class="link-primary" rel="noopener noreferrer">this collection</a>.
+                    </p>
+                </div>
+            </header>
+            <div class="row d-flex justify-content-between generator-row">
+                <div class="col-12 col-lg-5 p-0 h-100">
+                    <div class="card h-100 settings-card">
                         <div class="card-body px-0">
                             <div class="container">
                                 <div class="row">
@@ -370,21 +370,22 @@
                         {{ buttonState.text }}
                     </button>
                 </div>
-                <div id="stlContainer" class="col-12 col-lg-5 p-0 min-vh-50">
+                <div id="stlContainer" class="col-12 col-lg-5 p-0">
                     <div id="stlViewer">
                         <img id="orbitIcon" class="position-absolute" src="orbit.png">
                     </div>
                 </div>
             </div>
-            <div v-if="showcase.length" class="row my-3">
-                <div class="card p-3">
-                    <h5 class="mb-1">Showcase</h5>
-                    <p class="text-muted small mb-2">A few of the illegal bricks you can make. Click one to load its settings
-                        and model, then tweak it from there.</p>
+            <div v-if="showcase.length" class="row mt-2 mb-2">
+                <div class="card px-3 pt-2 pb-1">
+                    <div class="d-flex flex-wrap align-items-baseline mb-1">
+                        <h6 class="mb-0 me-2">Illegal brick showcase</h6>
+                        <span class="text-muted small">Click one to load its settings and model, then tweak it from there.</span>
+                    </div>
                     <div class="showcase-strip d-flex gap-2 pb-2">
                         <button v-for="item in showcase" :key="item.id" type="button" class="showcase-item p-0"
                             :class="{active: showcaseActive == item.id}" :title="item.label" @click="loadShowcase(item)">
-                            <img :src="'showcase/' + item.id + '.png'" :alt="item.label" loading="lazy" width="160" height="120">
+                            <img :src="'showcase/' + item.id + '.png'" :alt="item.label" loading="lazy" width="136" height="102">
                             <span class="d-block small py-1">{{ item.label }}</span>
                         </button>
                     </div>

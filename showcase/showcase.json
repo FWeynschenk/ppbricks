@@ -4,6 +4,7 @@
     {"id": "socket-cube", "label": "Socket cube", "params": {"Width": 2, "Depth": 2, "Height": 16, "SideType": "sockets", "TopType": "sockets"}},
     {"id": "hex-tower", "label": "Hex tower", "params": {"Shape": "polygon", "PolySides": 6, "Width": 3, "Height": 25.6, "SideType": "studs"}},
     {"id": "twisted-tower", "label": "Twisted tower", "params": {"Width": 2, "Depth": 2, "Height": 28.8, "Twist": 90, "SideType": "studs"}},
+    {"id": "twisted-brick", "label": "Twisted brick", "params": {"Width": 2, "Depth": 4, "Height": 9.6, "Twist": 45}},
     {"id": "stud-ball", "label": "Stud ball", "params": {"Shape": "ball", "Width": 4}},
     {"id": "frame", "label": "Frame", "params": {"Shape": "frame", "Width": 8, "Depth": 8, "FrameHole": 4}},
     {"id": "cross", "label": "Cross", "params": {"Shape": "cross", "Width": 6, "Depth": 6, "CrossWidth": 2}},

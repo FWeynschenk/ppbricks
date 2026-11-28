@@ -72,11 +72,15 @@ createApp({
         })
             .then(response => response.json())
             .then(data => {
-                if (data.queue) {
+                // queue: 0 means it is being rendered right now, so check for presence rather than truthiness
+                if (data.queue !== undefined) {
                     console.log('queue: ', data.queue);
                     this.buttonState = data.queue == 0 ? buttonStates.loading : buttonStates.queued;
                     this.queuePlace = data.queue;
-                    setTimeout(renderStl, 5000);
+                    // poll again until the server returns the stl
+                    setTimeout(() => {
+                        if (this.buttonState.id === 'loading' || this.buttonState.id === 'queued') this.renderStl();
+                    }, 5000);
                 } else if (data.stl) {
                     console.log('stl: ', data.stl.length);
                     loadString(data.stl);

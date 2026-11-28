@@ -1,5 +1,8 @@
 import { createApp, reactive } from 'https://unpkg.com/petite-vue@0.2.2/dist/petite-vue.es.js'
-import { loadString, loadUrl, setViewerSize } from './stlViewer.js'
+import { loadString, loadUrl, setViewerSize } from './stlViewer.js?v=20261128'
+
+// cache busting for the showcase files, keep in sync with the ?v= in index.html
+const assetVersion = '20261128';
 
 const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 
@@ -60,6 +63,7 @@ createApp({
     modelName: '',
     model: undefined,
     showcase: [],
+    assetVersion,
     showcaseActive: '',
 
     // methods
@@ -106,7 +110,7 @@ createApp({
         this.showcaseActive = item.id;
         this.buttonState = buttonStates.loading;
         try {
-            const response = await fetch(`showcase/${item.id}.stl`);
+            const response = await fetch(`showcase/${item.id}.stl?v=${assetVersion}`);
             if (!response.ok) throw new Error(response.status);
             const stl = await response.arrayBuffer();
             loadString(stl);
@@ -158,7 +162,7 @@ createApp({
             return new bootstrap.Tooltip(tooltipTriggerEl)
         })
 
-        fetch('showcase/showcase.json')
+        fetch(`showcase/showcase.json?v=${assetVersion}`)
             .then(response => response.json())
             .then(items => { this.showcase = items; })
             .catch(error => console.log(error));

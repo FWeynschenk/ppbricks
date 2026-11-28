@@ -29,3 +29,34 @@ body {
 bi-info-circle {
     z-index:999
 }
+
+.showcase-strip {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+}
+
+.showcase-item {
+    flex: 0 0 auto;
+    width: 162px;
+    border: 1px solid #ddd;
+    border-radius: .375rem;
+    background: #f8f8f8;
+    scroll-snap-align: start;
+    overflow: hidden;
+}
+
+.showcase-item img {
+    display: block;
+    width: 160px;
+    height: 120px;
+}
+
+.showcase-item:hover,
+.showcase-item:focus-visible {
+    border-color: #12af61;
+}
+
+.showcase-item.active {
+    border-color: #12af61;
+    box-shadow: 0 0 0 2px #12af61;
+}

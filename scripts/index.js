@@ -3,6 +3,18 @@ import { loadString, loadUrl, setViewerSize } from './stlViewer.js'
 
 const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 
+// showcase presets only list what differs from these
+const showcaseDefaults = {
+    Type: 'illegal', Shape: 'rect', TopType: 'studs', BottomType: 'regular', SideType: 'none', StudOffset: 'none',
+    Width: 2, Depth: 4, Height: 9.6, FrameHole: 2, CrossWidth: 2, PolySides: 6, BendAngle: 90, Twist: 0,
+    StudMissing: 0, StudSeed: 1,
+};
+// the showcase models are prerendered with these modifiers
+const defaultModifiers = {
+    studOuterRadiusOffset: 0, studInnerRadiusOffset: 0, studHeight: 1.7,
+    tubeOuterRadiusOffset: 0, tubeInnerRadiusOffset: 0, wallThicknessOffset: 0,
+};
+
 const buttonStates = {
     default: {
         id: 'default',
@@ -47,6 +59,8 @@ createApp({
     queuePlace: 0,
     modelName: '',
     model: undefined,
+    showcase: [],
+    showcaseActive: '',
 
     // methods
     renderStl() {
@@ -82,6 +96,26 @@ createApp({
         link.setAttribute('download', `${this.modelName}`);
         document.body.appendChild(link);
         link.click();
+    },
+    async loadShowcase(item) {
+        Object.assign(vals, showcaseDefaults, item.params);
+        this.showcaseActive = item.id;
+        this.buttonState = buttonStates.loading;
+        try {
+            const response = await fetch(`showcase/${item.id}.stl`);
+            if (!response.ok) throw new Error(response.status);
+            const stl = await response.arrayBuffer();
+            loadString(stl);
+            this.model = stl;
+            this.modelName = `ppbricks-${item.id}.stl`;
+            // the prerendered model only matches when the modifiers are untouched, otherwise render it with them
+            const untouched = Object.entries(defaultModifiers).every(([k, v]) => vals[k] === undefined || Number(vals[k]) === v);
+            this.buttonState = untouched ? buttonStates.download : buttonStates.default;
+        } catch (error) {
+            console.log(error);
+            this.buttonState = buttonStates.default;
+        }
+        document.getElementById('stlContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     },
     async mainBtnClick() {
         console.log(this.buttonState.id);
@@ -119,6 +153,11 @@ createApp({
         const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
             return new bootstrap.Tooltip(tooltipTriggerEl)
         })
+
+        fetch('showcase/showcase.json')
+            .then(response => response.json())
+            .then(items => { this.showcase = items; })
+            .catch(error => console.log(error));
     },
 
     // inputs
@@ -132,10 +171,12 @@ createApp({
             min: props.min,
             max: props.max,
             step: props.step,
-            value: vals[props.name],
+            // bound to vals so loading a showcase preset updates the inputs
+            get value() { return vals[props.name]; },
+            set value(v) { vals[props.name] = Number(v); },
             parents: props.parents,
             setVal() {
-                vals[props.name] = Number(this.value);
+                this.showcaseActive = '';
                 if (this.buttonState.id === 'download') {
                     this.buttonState = buttonStates.default;
                 }
@@ -150,9 +191,10 @@ createApp({
             label: props.label,
             description: props.description,
             options: props.options,
-            value: vals[props.name] || props.value,
+            get value() { return vals[props.name]; },
+            set value(v) { vals[props.name] = v; },
             setVal() {
-                setTimeout(() => { vals[props.name] = this.value; }, 100);
+                this.showcaseActive = '';
                 if (this.buttonState.id === 'download') {
                     this.buttonState = buttonStates.default;
                 }

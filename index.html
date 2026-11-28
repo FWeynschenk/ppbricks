@@ -376,6 +376,20 @@
                     </div>
                 </div>
             </div>
+            <div v-if="showcase.length" class="row my-3">
+                <div class="card p-3">
+                    <h5 class="mb-1">Showcase</h5>
+                    <p class="text-muted small mb-2">A few of the illegal bricks you can make. Click one to load its settings
+                        and model, then tweak it from there.</p>
+                    <div class="showcase-strip d-flex gap-2 pb-2">
+                        <button v-for="item in showcase" :key="item.id" type="button" class="showcase-item p-0"
+                            :class="{active: showcaseActive == item.id}" :title="item.label" @click="loadShowcase(item)">
+                            <img :src="'showcase/' + item.id + '.png'" :alt="item.label" loading="lazy" width="160" height="120">
+                            <span class="d-block small py-1">{{ item.label }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 

@@ -152,7 +152,35 @@ class STLLoader extends Loader {
             return buffer;
         }
         
-        return parseASCII(ensureString(data));
+        // binary STL: 80 byte header, uint32 triangle count, 50 bytes per triangle (used by the showcase models)
+        function parseBinary(buffer) {
+            const reader = new DataView(buffer);
+            const faces = reader.getUint32(80, true);
+            const vertices = new Float32Array(faces * 9);
+            const normals = new Float32Array(faces * 9);
+            for (let face = 0; face < faces; face++) {
+                const start = 84 + face * 50;
+                for (let i = 0; i < 3; i++) {
+                    const n = reader.getFloat32(start + i * 4, true);
+                    normals[face * 9 + i] = normals[face * 9 + 3 + i] = normals[face * 9 + 6 + i] = n;
+                }
+                for (let v = 0; v < 9; v++) {
+                    vertices[face * 9 + v] = reader.getFloat32(start + 12 + v * 4, true);
+                }
+            }
+            const geometry = new BufferGeometry();
+            geometry.setAttribute('position', new Float32BufferAttribute(vertices, 3));
+            geometry.setAttribute('normal', new Float32BufferAttribute(normals, 3));
+            return geometry;
+        }
+
+        function isBinary(buffer) {
+            if (typeof buffer === 'string' || buffer.byteLength < 84) return false;
+            const faces = new DataView(buffer).getUint32(80, true);
+            return 84 + faces * 50 === buffer.byteLength;
+        }
+
+        return isBinary(data) ? parseBinary(data) : parseASCII(ensureString(data));
     }
 }
 

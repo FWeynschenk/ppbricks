@@ -1,6 +1,6 @@
 import * as THREE from './three.module.js';
 import { OrbitControls } from './OrbitControls.js';
-import { STLLoader } from './STLLoader.js?v=20261128';
+import { STLLoader } from './STLLoader.js?v=20261128b';
 
 let scene, camera, renderer, curObj, grid, controls;
 

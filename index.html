@@ -213,48 +213,6 @@
                                         value: 0,
                                         step: 15})">
                                         </div>
-                                        <h6 :style="{display: vals.Type=='illegal' ? 'block' : 'none'}" class="mt-2 mb-0">Stud Tweaks</h6>
-                                        <div :style="{display: (vals.Type=='illegal') ? 'block' : 'none'}" v-scope="selectInput({
-                                        name: 'StudStyle',
-                                        label: 'Stud Style',
-                                        description: 'Shape of the studs.',
-                                        options: [
-                                                    {label:'Round', value:'round'},
-                                                    {label:'Square', value:'square'},
-                                                    {label:'Star', value:'star'},
-                                                    {label:'Heart', value:'heart'}
-                                                ],
-                                        value: 'round'})">
-                                        </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="selectInput({
-                                        name: 'StudSize',
-                                        label: 'Stud Size',
-                                        description: 'Giant: one fat stud per 2x2. Tiny: four small studs per stud.',
-                                        options: [
-                                                    {label:'Normal', value:'normal'},
-                                                    {label:'Giant', value:'giant'},
-                                                    {label:'Tiny', value:'tiny'}
-                                                ],
-                                        value: 'normal'})">
-                                        </div>
-                                        <div :style="{display: (vals.Type=='illegal') ? 'block' : 'none'}" v-scope="sliderInput({
-                                        name: 'StudStack',
-                                        label: 'Stud Stack',
-                                        description: 'Studs stacked on top of studs.',
-                                        min: 1,
-                                        max: 5,
-                                        value: 1,
-                                        step: 1})">
-                                        </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="sliderInput({
-                                        name: 'StudPitch',
-                                        label: 'Stud Pitch',
-                                        description: 'Distance between studs in mm. 8 is correct, anything else fits nothing.',
-                                        min: 6,
-                                        max: 10,
-                                        value: 8,
-                                        step: 0.5})">
-                                        </div>
                                         <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'StudMissing',
                                         label: 'Missing Studs %',
@@ -264,16 +222,7 @@
                                         value: 0,
                                         step: 10})">
                                         </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball') ? 'block' : 'none'}" v-scope="sliderInput({
-                                        name: 'StudJitter',
-                                        label: 'Stud Jitter',
-                                        description: 'Random stud displacement in mm.',
-                                        min: 0,
-                                        max: 2,
-                                        value: 0,
-                                        step: 0.25})">
-                                        </div>
-                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball' && (vals.StudMissing>0 || vals.StudJitter>0)) ? 'block' : 'none'}" v-scope="sliderInput({
+                                        <div :style="{display: (vals.Type=='illegal' && vals.Shape!='ball' && vals.StudMissing>0) ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'StudSeed',
                                         label: 'Random Seed',
                                         description: 'Change this for a different random pattern.',

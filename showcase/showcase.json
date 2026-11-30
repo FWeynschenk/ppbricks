@@ -2,6 +2,7 @@
     {"id": "double-sided", "label": "Double-sided", "params": {"Width": 2, "Depth": 4, "BottomType": "studs"}, "camera": [105, 0, 25]},
     {"id": "stud-cube", "label": "Stud cube", "params": {"Width": 2, "Depth": 2, "Height": 16, "SideType": "studs"}},
     {"id": "socket-cube", "label": "Socket cube", "params": {"Width": 2, "Depth": 2, "Height": 16, "SideType": "sockets", "TopType": "sockets"}},
+    {"id": "technic-cube", "label": "Technic cube", "params": {"Width": 2, "Depth": 2, "Height": 19.2, "SideType": "holes", "HoleAxis": "both", "TechHoleAlign": "aligned"}},
     {"id": "hex-tower", "label": "Hex tower", "params": {"Shape": "polygon", "PolySides": 6, "Width": 3, "Height": 25.6, "SideType": "studs"}},
     {"id": "twisted-tower", "label": "Twisted tower", "params": {"Width": 2, "Depth": 2, "Height": 28.8, "Twist": 90, "SideType": "studs"}},
     {"id": "twisted-brick", "label": "Twisted brick", "params": {"Width": 2, "Depth": 4, "Height": 9.6, "Twist": 45}},

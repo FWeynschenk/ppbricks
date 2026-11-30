@@ -1,8 +1,8 @@
 import { createApp, reactive } from 'https://unpkg.com/petite-vue@0.2.2/dist/petite-vue.es.js'
-import { loadString, loadUrl, setViewerSize } from './stlViewer.js?v=20261128b'
+import { loadString, loadUrl, setViewerSize } from './stlViewer.js?v=20261130'
 
 // cache busting for the showcase files, keep in sync with the ?v= in index.html
-const assetVersion = '20261128b';
+const assetVersion = '20261130';
 
 const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 

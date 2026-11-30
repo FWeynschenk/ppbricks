@@ -1,8 +1,8 @@
 import * as THREE from './three.module.js';
 import { OrbitControls } from './OrbitControls.js';
-import { STLLoader } from './STLLoader.js?v=20261130';
+import { STLLoader } from './STLLoader.js?v=20261130b';
 
-let scene, camera, renderer, curObj, grid, controls;
+let scene, camera, renderer, curObj, grid, ground, controls;
 
 let x = 500, y = 500; // default stl viewer size
 let gridOffsetX = 0;
@@ -36,7 +36,7 @@ function init() {
     scene.add(directionalLight);
 
     // ground
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshPhongMaterial({ color: 0x999999, depthWrite: false }));
+    ground = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshPhongMaterial({ color: 0x999999, depthWrite: false }));
     ground.rotation.x = - Math.PI / 2;
     ground.receiveShadow = true;
     scene.add(ground);
@@ -128,4 +128,16 @@ function loadUrl(url) {
     loader.load(url, meshLoadCB);
 }
 
-export { loadString, loadUrl, setViewerSize };
+// dark mode: darker background, ground and fog, light grid lines
+function setViewerTheme(dark) {
+    scene.background = new THREE.Color(dark ? 'rgb(48,50,54)' : 'rgb(200,200,200)');
+    scene.fog.color.set(dark ? 0x303236 : 0xa0a0a0);
+    ground.material.color.set(dark ? 0x26282b : 0x999999);
+    const colors = grid.geometry.getAttribute('color');
+    const c = dark ? 0.85 : 0;
+    for (let i = 0; i < colors.count; i++) colors.setXYZ(i, c, c, c);
+    colors.needsUpdate = true;
+    grid.material.opacity = dark ? 0.18 : 0.3;
+}
+
+export { loadString, loadUrl, setViewerSize, setViewerTheme };

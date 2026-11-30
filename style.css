@@ -81,3 +81,64 @@ bi-info-circle {
         overflow-y: auto;
     }
 }
+
+/* ---------- dark mode (data-theme set in index.html, toggled in the header) ---------- */
+.theme-toggle {
+    color: inherit;
+    border: 1px solid #dee2e6;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+    background-color: #1b1c1f;
+    color: #dee2e6;
+}
+
+[data-theme="dark"] .card {
+    background-color: #26282c;
+    border-color: #3a3d42;
+}
+
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .theme-toggle {
+    border-color: #3a3d42 !important;
+}
+
+[data-theme="dark"] .form-select {
+    background-color: #1f2124;
+    color: #dee2e6;
+    border-color: #3a3d42;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dee2e6' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+}
+
+[data-theme="dark"] .form-floating > label,
+[data-theme="dark"] .text-muted {
+    color: #9aa0a6 !important;
+}
+
+[data-theme="dark"] .bg-light {
+    background-color: #26282c !important;
+}
+
+[data-theme="dark"] a,
+[data-theme="dark"] .link-primary {
+    color: #6ea8fe;
+}
+
+[data-theme="dark"] canvas {
+    border-color: #3a3d42;
+}
+
+[data-theme="dark"] #orbitIcon {
+    filter: invert(1);
+}
+
+[data-theme="dark"] .showcase-item {
+    border-color: #3a3d42;
+    background: #26282c;
+    color: #dee2e6;
+}

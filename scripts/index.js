@@ -1,8 +1,8 @@
 import { createApp, reactive } from 'https://unpkg.com/petite-vue@0.2.2/dist/petite-vue.es.js'
-import { loadString, loadUrl, setViewerSize } from './stlViewer.js?v=20261130'
+import { loadString, loadUrl, setViewerSize, setViewerTheme } from './stlViewer.js?v=20261130b'
 
 // cache busting for the showcase files, keep in sync with the ?v= in index.html
-const assetVersion = '20261130';
+const assetVersion = '20261130b';
 
 const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 
@@ -10,7 +10,7 @@ const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 const showcaseDefaults = {
     Type: 'illegal', Shape: 'rect', TopType: 'studs', BottomType: 'regular', SideType: 'none', StudOffset: 'none',
     Width: 2, Depth: 4, Height: 9.6, FrameHole: 2, CrossWidth: 2, PolySides: 6, BendAngle: 90, Twist: 0,
-    StudMissing: 0, StudSeed: 1,
+    StudMissing: 0, StudSeed: 1, HoleAxis: 'x', HoleShape: 'round', TechHoleAlign: 'aligned', BottomSupport: 'none',
 };
 // the showcase models are prerendered with these modifiers
 const defaultModifiers = {
@@ -63,6 +63,7 @@ createApp({
     modelName: '',
     model: undefined,
     showcase: [],
+    theme: document.documentElement.getAttribute('data-theme') || 'light',
     assetVersion,
     showcaseActive: '',
 
@@ -104,6 +105,16 @@ createApp({
         link.setAttribute('download', `${this.modelName}`);
         document.body.appendChild(link);
         link.click();
+    },
+    applyTheme(theme) {
+        this.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        setViewerTheme(theme === 'dark');
+    },
+    toggleTheme() {
+        const theme = this.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', theme); } catch (e) { }
+        this.applyTheme(theme);
     },
     async loadShowcase(item) {
         Object.assign(vals, showcaseDefaults, item.params);
@@ -161,6 +172,16 @@ createApp({
         const tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
             return new bootstrap.Tooltip(tooltipTriggerEl)
         })
+
+        // follow the system setting until the visitor picks a theme themselves
+        setViewerTheme(this.theme === 'dark');
+        const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const followSystem = () => {
+            let saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) { }
+            if (!saved) this.applyTheme(darkQuery.matches ? 'dark' : 'light');
+        };
+        if (darkQuery.addEventListener) darkQuery.addEventListener('change', followSystem);
 
         fetch(`showcase/showcase.json?v=${assetVersion}`)
             .then(response => response.json())

@@ -18,7 +18,16 @@
         integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     <!-- cache busting: bump ?v= here, in scripts/index.js and scripts/stlViewer.js when deploying -->
-    <link type="text/css" rel="stylesheet" href="style.css?v=20261130">
+    <link type="text/css" rel="stylesheet" href="style.css?v=20261130b">
+    <script>
+        // apply the theme before the first paint: the visitor's saved choice, else the system setting
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) { }
+            var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        })();
+    </script>
 </head>
 
 <body v-scope @mounted="mounted" class="d-flex flex-column h-100">
@@ -38,6 +47,13 @@
                         hinges and a turntable are in <a href="https://www.printables.com/@FLWE/collections/106161"
                             target="_blank" class="link-primary" rel="noopener noreferrer">this collection</a>.
                     </p>
+                </div>
+                <div class="col-auto">
+                    <button type="button" class="btn btn-sm theme-toggle mb-1" @click="toggleTheme"
+                        :title="theme == 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+                        :aria-label="theme == 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+                        <i :class="theme == 'dark' ? 'bi bi-sun' : 'bi bi-moon'"></i>
+                    </button>
                 </div>
             </header>
             <div class="row d-flex justify-content-between generator-row">
@@ -273,6 +289,28 @@
                                         value: 8,
                                         step: 1})">
                                         </div>
+                                        <div :style="{display: (vals.Type=='regular' || vals.Type=='plate') ? 'block' : 'none'}" v-scope="selectInput({
+                                        name: 'VerticalHoles',
+                                        label: 'Technic Holes',
+                                        description: 'Axle holes straight down. Between: centered between 4 studs like technic plates (needs 2 wide). Aligned: in place of the studs.',
+                                        options: [
+                                                    {label:'None', value:'none'},
+                                                    {label:'Between studs', value:'between'},
+                                                    {label:'In place of studs', value:'aligned'}
+                                                ],
+                                        value: 'none'})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='technic' || (vals.Type=='regular' && (vals.Width==1 || vals.Depth==1)) || (vals.Type=='illegal' && vals.Shape=='rect' && vals.BottomType=='regular' && (vals.Width==1 || vals.Depth==1))) ? 'block' : 'none'}" v-scope="selectInput({
+                                        name: 'BottomSupport',
+                                        label: 'Bottom Support',
+                                        description: 'Pegs or walls in the hollow of 1 wide bricks, between the studs. Gives the slicer something to build the hole shoulders on and stiffens the walls. Pegs grip the studs below like real 1xN bricks.',
+                                        options: [
+                                                    {label:'None', value:'none'},
+                                                    {label:'Pegs', value:'pegs'},
+                                                    {label:'Walls', value:'walls'}
+                                                ],
+                                        value: 'none'})">
+                                        </div>
                                         <div :style="{display: vals.Type=='arm' ? 'block' : 'none'}" v-scope="sliderInput({
                                         name: 'ArmLengthX',
                                         label: 'Length',
@@ -357,7 +395,7 @@
                                         value: 0,
                                         step: 0.02})">
                                         </div>
-                                        <div :class="(vals.Type=='technic' || (vals.Type=='illegal' && vals.SideType=='holes' && vals.Shape!='ball')) ? 'opacity-100' : 'opacity-25'" v-scope="sliderInput({
+                                        <div :class="(vals.Type=='technic' || (vals.Type=='illegal' && vals.SideType=='holes' && vals.Shape!='ball') || ((vals.Type=='regular' || vals.Type=='plate') && vals.VerticalHoles && vals.VerticalHoles!='none')) ? 'opacity-100' : 'opacity-25'" v-scope="sliderInput({
                                         name: 'techHoleRadOffset',
                                         label: 'Tech Hole Offset',
                                         description: 'Offset for the radius of the holes in the technic brick.',
@@ -370,6 +408,15 @@
                                         name: 'armHoleRadOffset',
                                         label: 'Beam Hole Offset',
                                         description: 'Offset for the radius of the holes in the arm.',
+                                        min: -0.2,
+                                        max: 0.2,
+                                        value: 0,
+                                        step: 0.01})">
+                                        </div>
+                                        <div :class="(vals.BottomSupport=='pegs' && (vals.Type=='technic' || (vals.Type=='regular' && (vals.Width==1 || vals.Depth==1)) || (vals.Type=='illegal' && vals.Shape=='rect' && vals.BottomType=='regular' && (vals.Width==1 || vals.Depth==1)))) ? 'opacity-100' : 'opacity-25'" v-scope="sliderInput({
+                                        name: 'pegRadiusOffset',
+                                        label: 'Peg Offset',
+                                        description: 'Offset for the radius of the bottom support pegs, 3.2mm diameter by default. Lower it if the pegs are too tight on the studs.',
                                         min: -0.2,
                                         max: 0.2,
                                         value: 0,
@@ -424,7 +471,7 @@
         </div>
     </footer>
 
-    <script type="module" src="scripts/index.js?v=20261130"></script>
+    <script type="module" src="scripts/index.js?v=20261130b"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
         crossorigin="anonymous"></script>

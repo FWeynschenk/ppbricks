@@ -1,8 +1,8 @@
 import { createApp, reactive } from 'https://unpkg.com/petite-vue@0.2.2/dist/petite-vue.es.js'
-import { loadString, loadUrl, setViewerSize, setViewerTheme } from './stlViewer.js?v=20261130b'
+import { loadString, loadUrl, setViewerSize, setViewerTheme } from './stlViewer.js?v=20261205'
 
 // cache busting for the showcase files, keep in sync with the ?v= in index.html
-const assetVersion = '20261130b';
+const assetVersion = '20261205';
 
 const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 
@@ -10,7 +10,7 @@ const vals = reactive(JSON.parse(localStorage.getItem('vals')) || {});
 const showcaseDefaults = {
     Type: 'illegal', Shape: 'rect', TopType: 'studs', BottomType: 'regular', SideType: 'none', StudOffset: 'none',
     Width: 2, Depth: 4, Height: 9.6, FrameHole: 2, CrossWidth: 2, PolySides: 6, BendAngle: 90, Twist: 0,
-    StudMissing: 0, StudSeed: 1, HoleAxis: 'x', HoleShape: 'round', TechHoleAlign: 'aligned', BottomSupport: 'none',
+    StudMissing: 0, StudSeed: 1, HoleAxis: 'x', HoleShape: 'round', TechHoleAlign: 'aligned', BottomSupport: 'none', PlateFit: 'off',
 };
 // the showcase models are prerendered with these modifiers
 const defaultModifiers = {

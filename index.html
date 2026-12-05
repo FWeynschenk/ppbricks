@@ -18,7 +18,7 @@
         integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
     <!-- cache busting: bump ?v= here, in scripts/index.js and scripts/stlViewer.js when deploying -->
-    <link type="text/css" rel="stylesheet" href="style.css?v=20261130b">
+    <link type="text/css" rel="stylesheet" href="style.css?v=20261205">
     <script>
         // apply the theme before the first paint: the visitor's saved choice, else the system setting
         (function () {
@@ -131,6 +131,16 @@
                                                     {label:'Pyramid', value:'pyramid'}
                                                 ],
                                         value: 'regular'})">
+                                        </div>
+                                        <div :style="{display: (vals.Type=='illegal' && vals.BottomType=='regular' && ['y','polygon','round','donut','star','heart','banana'].includes(vals.Shape)) ? 'block' : 'none'}" v-scope="selectInput({
+                                        name: 'PlateFit',
+                                        label: 'Plate Fit',
+                                        description: 'This shape is not on the stud grid, so its bottom walls hit the studs of a plate. Slots cuts room for those studs so it sits flat on a plate, without loosening the parts that already line up.',
+                                        options: [
+                                                    {label:'Off', value:'off'},
+                                                    {label:'Slots for plate studs', value:'slots'}
+                                                ],
+                                        value: 'off'})">
                                         </div>
                                         <div :style="{display: vals.Type=='illegal' ? 'block' : 'none'}" v-scope="selectInput({
                                         name: 'SideType',
@@ -471,7 +481,7 @@
         </div>
     </footer>
 
-    <script type="module" src="scripts/index.js?v=20261130b"></script>
+    <script type="module" src="scripts/index.js?v=20261205"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
         crossorigin="anonymous"></script>
